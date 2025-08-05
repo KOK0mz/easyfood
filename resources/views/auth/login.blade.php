@@ -34,8 +34,8 @@
                     <input type="checkbox" name="remember" class="mr-2">
                     Recordarme
                 </label>
-                <a href="{{ route('password.request') }}" class="text-sm text-indigo-600 hover:underline">¿Olvidaste tu
-                    contraseña?</a>
+                {{-- <a href="{{ route('password.request') }}" class="text-sm text-indigo-600 hover:underline">¿Olvidaste tu
+                    contraseña?</a> --}}
             </div>
 
             <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 transition">
