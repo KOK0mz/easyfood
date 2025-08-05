@@ -1,61 +1,174 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍽️ EasyFood - Sistema de Pedidos de Restaurantes
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql" alt="MySQL">
+  <img src="https://img.shields.io/badge/TailwindCSS-4.0-06B6D4?style=for-the-badge&logo=tailwindcss" alt="TailwindCSS">
 </p>
 
-## About Laravel
+## 📖 Acerca del Proyecto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+EasyFood es una aplicación web moderna desarrollada con Laravel 12 que permite a los usuarios navegar por restaurantes, seleccionar platos y realizar pedidos de manera intuitiva. El sistema incluye funcionalidades avanzadas como facturación electrónica con SUNAT y procesamiento automático de órdenes.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### ✨ Características Principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- 🏪 **Gestión de Restaurantes**: Visualización de restaurantes con sus platos disponibles
+- 🛒 **Sistema de Pedidos**: Carrito interactivo con cálculo automático de totales
+- 📄 **Facturación Electrónica**: Generación de boletas electrónicas compatibles con SUNAT
+- ⚡ **Procesamiento Automático**: Cambio automático de estado de pedidos usando Events & Listeners
+- 🎨 **Interfaz Moderna**: Diseño responsivo con TailwindCSS
+- 🔐 **Autenticación**: Sistema de usuarios con Laravel Fortify
+- 📊 **Estados de Pedido**: Seguimiento completo del estado de las órdenes
 
-## Learning Laravel
+## 🛠️ Tecnologías Utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend**: Laravel 12, PHP 8.2+
+- **Base de Datos**: MySQL 8.0
+- **Frontend**: Blade Templates, TailwindCSS, JavaScript
+- **Autenticación**: Laravel Fortify
+- **Facturación**: Greenter (SUNAT)
+- **PDF**: DomPDF
+- **Queue System**: Laravel Queues para procesamiento asíncrono
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🚀 Instalación y Configuración
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Prerrequisitos
 
-## Laravel Sponsors
+- PHP 8.2 o superior
+- Composer
+- MySQL 8.0
+- Node.js y NPM
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Pasos de Instalación
 
-### Premium Partners
+1. **Clonar el repositorio**
+```bash
+git clone <url-del-repositorio>
+cd easyfood
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. **Instalar dependencias de PHP**
+```bash
+composer install
+```
 
-## Contributing
+3. **Instalar dependencias de Node.js**
+```bash
+npm install
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Configurar el archivo de entorno**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+5. **Configurar la base de datos en `.env`**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=easyfood
+DB_USERNAME=tu_usuario
+DB_PASSWORD=tu_contraseña
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+QUEUE_CONNECTION=database
+```
 
-## Security Vulnerabilities
+6. **Ejecutar migraciones y seeders**
+```bash
+php artisan migrate --seed
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. **Iniciar el servidor de desarrollo**
+```bash
+composer run dev
+```
 
-## License
+## 🗂️ Estructura del Proyecto
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/
+├── Events/
+│   └── OrderCreated.php           # Evento disparado al crear orden
+├── Http/Controllers/
+│   ├── OrderController.php        # Controlador de pedidos
+│   └── RestaurantController.php   # Controlador de restaurantes
+├── Listeners/
+│   └── ProcessOrderAfterCreation.php # Listener para procesar órdenes
+├── Models/
+│   ├── Dish.php                   # Modelo de platos
+│   ├── Order.php                  # Modelo de pedidos
+│   ├── OrderDetail.php            # Modelo de detalles de pedido
+│   ├── Restaurant.php             # Modelo de restaurantes
+│   └── User.php                   # Modelo de usuarios
+├── Services/
+│   └── SunatService.php           # Servicio de facturación SUNAT
+└── OrderStatus.php               # Enum de estados de pedido
+```
+
+## 🔄 Flujo de la Aplicación
+
+1. **Navegación**: El usuario navega por los restaurantes disponibles
+2. **Selección**: Selecciona platos y calcula el total automáticamente
+3. **Pedido**: Crea el pedido con estado `pending`
+4. **Procesamiento Automático**: 
+   - Se dispara el evento `OrderCreated`
+   - Después de 5 segundos, cambia a estado `preparing`
+   - Se genera y envía la boleta a SUNAT (simulado)
+5. **Seguimiento**: Usuario puede ver el estado y descargar la boleta
+
+## 📋 Funcionalidades Detalladas
+
+### Sistema de Pedidos
+- Selección múltiple de platos con checkboxes
+- Cálculo automático de totales con JavaScript
+- Validación de formularios antes del envío
+- Botón deshabilitado hasta seleccionar platos
+
+### Facturación Electrónica
+- Generación de XML compatible con SUNAT
+- Cálculo correcto de IGV (18%)
+- Numeración correlativa por restaurante
+- Descarga de boletas en PDF y XML
+
+### Estados de Pedido
+- `pending`: Pedido recién creado
+- `preparing`: En preparación (automático después de 5s)
+- `delivering`: En camino
+- `completed`: Completado
+- `canceled`: Cancelado
+
+## 📝 Comandos Útiles
+
+```bash
+# Limpiar caches
+php artisan optimize:clear
+
+# Reejecutar migraciones
+php artisan migrate:fresh --seed
+
+# Ver logs en tiempo real
+tail -f storage/logs/laravel.log
+
+# Verificar estado de las colas
+php artisan queue:work --verbose
+```
+
+## 🤝 Contribución
+
+Este proyecto fue desarrollado como parte de una prueba técnica demostrando:
+
+- ✅ Arquitectura MVC bien estructurada
+- ✅ Uso de Events & Listeners para desacoplamiento
+- ✅ Integración con servicios externos (SUNAT)
+- ✅ Manejo de colas para procesamiento asíncrono
+- ✅ Interfaz de usuario moderna e intuitiva
+- ✅ Buenas prácticas de Laravel
+
+
+---
+
+**Desarrollado con ❤️ usando Laravel 12**
